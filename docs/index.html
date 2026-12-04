@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CNidavellir 2.0.0 Guide</title>
-<meta name="description" content="What CNidavellir 2.0.0 can do and how to use it: setup, editing, autocomplete, Build &amp; Run, the GDB debugger, known limitations, and older versions.">
+<title>CNidavellir 3.0.0 Guide</title>
+<meta name="description" content="What CNidavellir 3.0.0 can do and how to use it: setup, editing, autocomplete, Build &amp; Run, the GDB debugger, AI Chat with Claude, known limitations, and older versions.">
 <style>
   :root {
     --bg: #f6f4ef;
@@ -141,6 +141,7 @@
     border-radius: 8px; border: 1px solid var(--border);
     box-shadow: 0 6px 24px rgba(8, 16, 26, .18);
   }
+  figure img.narrow { width: auto; max-width: 100%; }
   figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
   .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
@@ -198,12 +199,13 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Version 2.0.0 · Windows x64 · Latest</span>
+    <span class="eyebrow">Version 3.0.0 · Windows x64 · Latest</span>
     <h1>CNidavellir feature guide</h1>
-    <p class="lede">CNidavellir is a small Windows editor for writing, compiling, running and debugging single-file C and C++ programs. This guide covers version 2.0.0, the latest portable Windows release.</p>
+    <p class="lede">CNidavellir is a small Windows editor for writing, compiling, running and debugging single-file C and C++ programs, with Claude built in. This guide covers version 3.0.0, the latest portable Windows release.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="https://github.com/skgchaudhary/CNidavellir/blob/main/releases/CNidavellir-2.0.0-windows-x64.zip">Download the 2.0.0 ZIP</a>
+      <a class="btn primary" href="https://github.com/skgchaudhary/CNidavellir/blob/main/releases/CNidavellir-3.0.0-windows-x64.zip">Download the 3.0.0 ZIP</a>
       <a class="btn" href="#setup">Set up</a>
+      <a class="btn" href="#ai-chat">AI Chat</a>
       <a class="btn" href="#older-versions">Older versions</a>
     </div>
   </div>
@@ -212,19 +214,18 @@
 <div class="wrap">
 
   <figure>
-    <img src="images/2.0.0-editor-debugger.png" width="1917" height="1135"
-         alt="CNidavellir 2.0.0 with lets.c open. Line numbers run down the left of the editor, an autocomplete popup suggests printf from stdio.h, and the Debugger panel on the right shows the Debug, Continue, Step and Stop buttons above the Variables, Call Stack and Watches tabs.">
-    <figcaption>CNidavellir 2.0.0 with line numbers, an autocomplete suggestion and the Debugger panel open on the right.</figcaption>
+    <img src="images/3.0.0-ai-chat.png" width="1858" height="1129"
+         alt="CNidavellir 3.0.0 with linked_list.c open in the editor and the AI Chat panel on the right. The user asked Claude to add a free_list function. Rows show Claude read and edited linked_list.c, and Claude's reply explains the change. The editor already shows the new free_list function.">
+    <figcaption>CNidavellir 3.0.0 with the AI Chat panel. Claude added a <code>free_list</code> function, and the editor reloaded the file with the change.</figcaption>
   </figure>
 
   <section class="whats-new" aria-labelledby="new-heading">
-    <h2 id="new-heading">New in 2.0.0</h2>
+    <h2 id="new-heading">New in 3.0.0</h2>
     <ul>
-      <li><strong><a href="#debug">Debugger</a>:</strong> set breakpoints by clicking line numbers, then step through C programs with the bundled GDB and inspect variables, the call stack and watch expressions.</li>
-      <li><strong><a href="#autocomplete">Autocomplete</a>:</strong> suggestions for C keywords, your own variables and functions, and common <code>stdio.h</code>, <code>stdlib.h</code> and <code>string.h</code> functions.</li>
-      <li><strong>Line numbers</strong> down the left side of the editor.</li>
+      <li><strong><a href="#ai-chat">AI Chat with Claude</a>:</strong> a Claude Code panel that works like the Claude Code extension for VS Code. Claude reads your code, answers questions, and edits files in the opened folder, showing a diff and asking before each change. It uses your Claude Code sign-in, so there's no API key.</li>
+      <li><strong><a href="#ai-chat">Account and usage</a>:</strong> see who is signed in and how much of your plan's usage limits you've used, and switch to another Claude account.</li>
     </ul>
-    <p>Everything from 1.0.0 works as before.</p>
+    <p>Everything from 2.0.0 works as before, including the debugger, autocomplete and line numbers. <a href="versions/2.0.0.html">Read the 2.0.0 guide</a>.</p>
   </section>
 
   <nav class="toc" aria-label="Contents">
@@ -242,6 +243,7 @@
       <li><a href="#no-recompile">Running without recompiling</a></li>
       <li><a href="#console">How your program is launched</a></li>
       <li><a href="#debug">Debug a program</a></li>
+      <li><a href="#ai-chat">AI Chat with Claude</a></li>
       <li><a href="#delete">Delete files and folders</a></li>
       <li><a href="#session">What CNidavellir remembers</a></li>
       <li><a href="#shortcuts">Keyboard shortcuts</a></li>
@@ -259,6 +261,7 @@
           <tbody>
             <tr><th scope="row">Java</th><td>Java 21 or newer is required. The app is built for Java 21 and won't run on older versions. The launcher needs <code>javaw.exe</code> on your <code>PATH</code>, or Windows set up to open <code>.jar</code> files with Java.</td></tr>
             <tr><th scope="row">GCC and GDB</th><td>Included. The ZIP contains a complete toolchain (w64devkit 2.11.0) in the <code>mingw64</code> folder, with <code>gcc.exe</code> for C, <code>g++.exe</code> for C++ and <code>gdb.exe</code> for the debugger. You don't need to install anything else.</td></tr>
+            <tr><th scope="row">Claude Code</th><td>Needed only for AI Chat. Install the Claude Code extension for VS Code, or the Claude Code command-line tool, and sign in once with your Claude account. See <a href="#ai-chat">AI Chat with Claude</a>.</td></tr>
             <tr><th scope="row">Launch</th><td>Double-click <code>CNidavellir.exe</code>, or run <code>.\CNidavellir.exe</code> from PowerShell in the extracted folder.</td></tr>
           </tbody>
         </table>
@@ -276,19 +279,19 @@
 
       <p>If Java can't be found, the launcher shows: <em>“Could not start CNidavellir. Install Java 21 or newer and keep CNidavellir.jar beside this launcher.”</em></p>
       <p>On first launch, the window opens with a new, unsaved file called <code>Untitled.c</code> that contains a “Hello, World!” program. The explorer stays empty until you open a folder.</p>
-      <p><strong>Upgrading from 1.0.0?</strong> Extract 2.0.0 into its own folder. It reopens the folder and file you last had open in 1.0.0, because both versions store that information in the same place.</p>
+      <p><strong>Upgrading from 2.0.0 or 1.0.0?</strong> Extract 3.0.0 into its own folder. It reopens the folder and file you last had open, because every version stores that information in the same place.</p>
     </section>
 
     <section id="window">
       <h2>The window</h2>
-      <p>The window title shows the version: <strong>CNidavellir 2.0.0</strong>. The window has six areas. You can drag the dividers between them to resize.</p>
+      <p>The window title shows the version: <strong>CNidavellir 3.0.0</strong>. The window has six areas. You can drag the dividers between them to resize.</p>
       <div class="layout">
         <div><strong>Explorer (left)</strong><span><b>Open Folder</b>, the refresh button (↻), and a tree of the folder's contents.</span></div>
-        <div><strong>Toolbar (top)</strong><span><b>New</b>, <b>Save</b>, <b>Build &amp; Run</b> and <b>Debugger</b>, which shows or hides the Debugger panel.</span></div>
+        <div><strong>Toolbar (top)</strong><span><b>New</b>, <b>Save</b>, <b>Build &amp; Run</b>, <b>Debugger</b>, which shows or hides the Debugger panel, and <b>AI Chat</b>, which opens the AI Chat panel.</span></div>
         <div><strong>File tab</strong><span>The open file's name, followed by <code>*</code> when it has unsaved changes. Click <b>×</b> to close the file.</span></div>
         <div><strong>Editor</strong><span>Where you write code, with C syntax highlighting, autocomplete and line numbers on the left.</span></div>
         <div><strong>Build output (bottom)</strong><span>Read-only messages from saving, compiling, launching and debugging.</span></div>
-        <div><strong>Debugger panel (right)</strong><span>Debug controls and the Variables, Call Stack and Watches tabs. It's shown when CNidavellir starts.</span></div>
+        <div><strong>Right panel</strong><span>Two tabs: <b>Debugger</b>, with the debug controls and the Variables, Call Stack and Watches tabs, and <b>AI Chat</b>. The Debugger tab is shown when CNidavellir starts.</span></div>
       </div>
     </section>
 
@@ -379,7 +382,7 @@
     </section>
 
     <section id="autocomplete">
-      <h2>Autocomplete <span class="tag-new">New</span></h2>
+      <h2>Autocomplete</h2>
       <p>As you type, CNidavellir suggests names you can insert.</p>
 
       <h3>When suggestions appear</h3>
@@ -450,7 +453,7 @@
       <figure>
         <img src="images/1.0.0-build-and-run.png" width="1608" height="948"
              alt="CNidavellir after Build and Run. The Build output panel shows the lines Building lets.c, Compilation successful. Opening console, and Console opened. Check the taskbar if it is behind the IDE. A separate Command Prompt window shows the program's printed addresses and values, then a command prompt in the program's folder.">
-        <figcaption>A successful Build &amp; Run. This screenshot is from version 1.0.0, and Build &amp; Run works the same way in 2.0.0.</figcaption>
+        <figcaption>A successful Build &amp; Run. This screenshot is from version 1.0.0, and Build &amp; Run works the same way in 3.0.0.</figcaption>
       </figure>
 
       <p>Click <b>Build &amp; Run</b> with a <code>.c</code> or <code>.cpp</code> file open, or a new unsaved file. It's unavailable when a <code>.h</code> file is open, when no file is open, and while a build is in progress.</p>
@@ -531,9 +534,9 @@
     </section>
 
     <section id="debug">
-      <h2>Debug a program <span class="tag-new">New</span></h2>
+      <h2>Debug a program</h2>
       <p>CNidavellir can pause a C program at chosen lines so you can step through it and look at its variables. It uses GDB, which is included in the ZIP. Debugging works with <code>.c</code> files and new unsaved files (which are saved as <code>.c</code>). It isn't available for <code>.cpp</code> or <code>.h</code> files.</p>
-      <p>The Debugger panel is on the right when CNidavellir starts. Click <b>Debugger</b> in the toolbar to hide or show it.</p>
+      <p>The Debugger panel is on the right when CNidavellir starts. Click <b>Debugger</b> in the toolbar to hide or show it. It shares that space with the AI Chat panel, as a second tab.</p>
 
       <h3>Start debugging</h3>
       <ol class="steps">
@@ -606,6 +609,113 @@
       <p>GDB's own status messages also appear in Build output during a session.</p>
     </section>
 
+    <section id="ai-chat">
+      <h2>AI Chat with Claude <span class="tag-new">New</span></h2>
+      <p>AI Chat puts Claude Code beside your code, and works like the Claude Code extension for VS Code. Claude can explain code, find bugs, and write or change files in the opened folder. It asks before it changes anything.</p>
+      <figure>
+        <img src="images/3.0.0-ai-chat-permission.png" width="1858" height="1129"
+             alt="CNidavellir with linked_list.c open and the AI Chat panel on the right. Under rows for Read and Edit, a card titled Allow Claude to edit linked_list.c? shows a diff that adds a free_list function in green, above the buttons Yes, Yes, and edit automatically in this chat, and No, tell Claude what to do instead.">
+        <figcaption>Claude asks before editing <code>linked_list.c</code>, and shows the change as a diff first.</figcaption>
+      </figure>
+
+      <h3>What you need</h3>
+      <ul>
+        <li><strong>Claude Code, installed and signed in.</strong> Install the Claude Code extension for VS Code, or the Claude Code command-line tool, and sign in once. AI Chat uses that sign-in, so there's no API key to enter.</li>
+        <li><strong>A Claude account.</strong> Requests count toward your plan's usage limits, the same as Claude Code in VS Code or the terminal. If your computer has an <code>ANTHROPIC_API_KEY</code> environment variable, Claude Code uses that key instead and bills it as API usage.</li>
+      </ul>
+      <p>CNidavellir looks for Claude Code in this order: the copy bundled with the VS Code extension (the newest installed version), a native install in <code>%USERPROFILE%\.local\bin</code>, then <code>claude</code> on your <code>PATH</code> or in a global npm install. If it can't find one, the AI Chat panel explains how to install it.</p>
+
+      <h3>Start a chat</h3>
+      <ol class="steps">
+        <li>Open a folder in the explorer. Claude works in that folder. With no folder open, it uses the open file's folder.</li>
+        <li>Click <b>AI Chat</b> in the toolbar. The panel opens on the right, next to the Debugger tab.</li>
+        <li>Type a request, such as <em>“Why does this crash when the list is empty?”</em>, and press <kbd>Enter</kbd>.</li>
+        <li>The reply streams in. The line under <b>Claude Code</b> shows what's happening (<code>Thinking…</code>, <code>Running Edit…</code>, <code>Waiting for you</code>) and ends with <code>Done in …s</code> and the model that answered.</li>
+      </ol>
+      <p>Press <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line in your message. To stop Claude, press <kbd>Esc</kbd> or click <b>Stop</b>. <b>New chat</b> ends the conversation and starts a fresh one.</p>
+
+      <h3>What Claude sees</h3>
+      <ul>
+        <li><strong>The open file and your selection.</strong> The name under the conversation, such as <code>linked_list.c:12-18</code>, shows what's shared with your next message. Click it to stop sharing, and it changes to <code>(not shared)</code>. Click again to share it again.</li>
+        <li><strong>Unsaved changes are saved first.</strong> Claude reads files from disk, so while the open file is shared, CNidavellir saves it before sending your message.</li>
+        <li><strong>New, unsaved files</strong> (<code>Untitled.c</code>) are sent as text with your message. Claude can suggest code for them but can't edit them.</li>
+        <li><strong>The rest of the folder.</strong> Claude can read and search other files in the opened folder when it needs them. Your messages, the shared file and selection, and any files Claude reads are sent to Claude through your Claude Code account.</li>
+      </ul>
+
+      <h3>Modes and permission</h3>
+      <p>Choose a mode in the menu under the message box. You can change it during a chat.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mode</th><th>What Claude does</th></tr></thead>
+          <tbody>
+            <tr><td><b>Ask before edits</b></td><td>Asks before it edits a file or runs a command. This is the default.</td></tr>
+            <tr><td><b>Edit automatically</b></td><td>Edits files without asking. It still asks before running commands.</td></tr>
+            <tr><td><b>Plan mode</b></td><td>Reads and explores first, then shows a plan for you to approve before it changes anything.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>When Claude wants to change something, a card appears in the conversation. File edits show a diff of the change, with added lines in green and removed lines in red. Commands show the exact command line.</p>
+      <ul>
+        <li><b>Yes</b> allows that one action. The card disappears and Claude continues.</li>
+        <li>The second button, such as <b>Yes, and edit automatically in this chat</b>, also stops Claude asking for similar actions until you start a new chat. It isn't saved to your settings.</li>
+        <li><b>No, tell Claude what to do instead</b> stops Claude so you can type a different instruction.</li>
+      </ul>
+      <p>If Claude needs a decision from you, it asks with a card of choices. Pick an answer, or type your own under <b>Other</b>, and click <b>Submit answers</b>. In Plan mode, the plan card offers <b>Yes, and edit automatically</b>, <b>Yes, and ask before edits</b> or <b>No, keep planning</b>, and approving changes the mode menu to match.</p>
+
+      <h3>Reading the conversation</h3>
+      <ul>
+        <li><strong>Tool rows</strong> show each step Claude takes, such as <b>Read</b>, <b>Edit</b> or <b>Bash</b>, with the file or command. An open dot means the step is running, green means it finished, and red means it failed. Click a row to see its details, such as the diff of an edit or a command's output.</li>
+        <li><strong>Code blocks</strong> in replies have a <b>Copy</b> button. C code is coloured like the editor.</li>
+        <li><strong>Links</strong> to files in the folder open the file in the editor. Web links open in your browser.</li>
+      </ul>
+
+      <h3>When Claude edits the open file</h3>
+      <p>Claude writes its changes to disk, and the editor reloads the file straight away. The reload is a single undo step, so <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings back the previous text. If you typed in the file while Claude was working, CNidavellir asks <em>“… was changed on disk by Claude. Reload it and discard your unsaved edits?”</em> first.</p>
+
+      <h3>Models</h3>
+      <p>The model menu offers <b>Default model</b> (your Claude Code setting), <b>Opus</b>, <b>Sonnet</b> and <b>Haiku</b>. Changing it during a chat applies to Claude's next reply. Your Claude Code settings also apply, including <code>CLAUDE.md</code> instructions and MCP servers. When a chat starts, a line summarises your MCP servers.</p>
+
+      <h3>Account and usage</h3>
+      <figure>
+        <img class="narrow" src="images/3.0.0-account-menu.png" width="403" height="479"
+             alt="The Account menu with example details. Under Account: Email you@example.com, Organization Example Org, Plan Claude Team. Under Usage: Session (5hr) 12 percent, resets at 6:40 PM; Weekly (7 day) 31 percent and Opus limit 8 percent, both resetting Tue, Dec 8 at 4:30 AM. A Switch account button is at the bottom.">
+        <figcaption>The Account menu, shown here with example account details.</figcaption>
+      </figure>
+      <p>Click <b>Account</b> at the top of the AI Chat panel to see:</p>
+      <ul>
+        <li><strong>Account:</strong> the signed-in email, organization and plan.</li>
+        <li><strong>Usage:</strong> how much of your plan's limits you've used, with a bar and the reset time for each. <b>Session (5hr)</b> is the rolling 5-hour limit, <b>Weekly (7 day)</b> is the weekly limit, and a line such as <b>Opus limit</b> appears when your plan has a separate weekly limit for one model.</li>
+      </ul>
+      <p>Opening the menu doesn't use any of your usage.</p>
+
+      <h3>Switch account</h3>
+      <ol class="steps">
+        <li>Click <b>Account</b>, then <b>Switch account</b>. If no one is signed in, the button says <b>Sign in</b>.</li>
+        <li>Your browser opens claude.ai. Choose the account you want and approve access.</li>
+        <li>CNidavellir notices when you're done, starts a new chat, and shows <code>Signed in as …</code>.</li>
+      </ol>
+      <p>If the browser can't hand control back to CNidavellir, click <b>Paste a code instead</b>, approve access on the page that opens, and paste the code it shows. <b>Cancel</b> keeps your current account.</p>
+      <div class="callout">
+        <p>The sign-in is shared with Claude Code, so switching accounts in CNidavellir also switches the account Claude Code uses in VS Code and the terminal.</p>
+      </div>
+
+      <h3>AI Chat messages</h3>
+      <div class="table-wrap">
+        <table class="wrap-code">
+          <thead><tr><th>Message</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>Open a folder (or save the file) so Claude knows where to work.</code></td><td>No folder is open and the file isn't saved, so Claude has nowhere to work.</td></tr>
+            <tr><td><code>Claude Code was not found. …</code></td><td>Install the Claude Code extension for VS Code, or the Claude Code CLI, then sign in.</td></tr>
+            <tr><td><code>… Sign in with Account &gt; Sign in at the top of this panel …</code></td><td>Claude Code isn't signed in, or its sign-in has expired.</td></tr>
+            <tr><td><code>The opened folder changed, so this is a new chat in …</code></td><td>You opened a different folder, so Claude now works there in a fresh chat.</td></tr>
+            <tr><td><code>Stopped.</code></td><td>You stopped Claude with <kbd>Esc</kbd> or <b>Stop</b>.</td></tr>
+            <tr><td><code>Claude Code exited …</code></td><td>Claude Code closed unexpectedly. Its last error output is shown. Your next message continues the same conversation.</td></tr>
+            <tr><td><code>This version of Claude Code can't report this. …</code></td><td>Shown in the Account menu when Claude Code is too old to report usage or switch accounts. Update the VS Code extension or the CLI.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="delete">
       <h2>Delete files and folders</h2>
       <ol class="steps">
@@ -631,7 +741,7 @@
         <li>Whether a file was open at all.</li>
       </ul>
       <p>On the next launch, it reopens that folder and file, if they still exist and the file is a <code>.c</code>, <code>.cpp</code> or <code>.h</code> file. If you had closed the tab, it starts with no file open. If you were working on an unsaved new file, it starts with a fresh <code>Untitled.c</code>. If the last file can't be read, Build output shows “Could not restore the last file:” followed by the reason.</p>
-      <p>Breakpoints, watch expressions and whether the Debugger panel was hidden are not remembered.</p>
+      <p>Breakpoints, watch expressions and whether the Debugger panel was hidden are not remembered. Neither are AI Chat conversations: closing CNidavellir ends the chat. Claude Code keeps its own history, so you can pick a conversation up again by running <code>claude --resume</code> in a terminal in the same folder.</p>
     </section>
 
     <section id="shortcuts">
@@ -651,10 +761,13 @@
             <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> / <kbd>A</kbd></td><td>Editor</td><td>Copy, cut, paste and select all (standard Java text editing)</td></tr>
             <tr><td><kbd>Enter</kbd></td><td>Watches box</td><td>Add the typed expression as a watch</td></tr>
             <tr><td><kbd>Delete</kbd></td><td>Explorer</td><td>Delete the selected item (asks first)</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>AI Chat message box</td><td>Send the message</td></tr>
+            <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>AI Chat message box</td><td>New line in the message</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>AI Chat message box</td><td>Stop Claude</td></tr>
           </tbody>
         </table>
       </div>
-      <p>New, Save, Open Folder, Build &amp; Run, Debug and the step commands have no keyboard shortcuts. Use the buttons.</p>
+      <p>New, Save, Open Folder, Build &amp; Run, Debug, the step commands and AI Chat's New chat and Account have no keyboard shortcuts. Use the buttons.</p>
     </section>
 
     <section id="limitations">
@@ -670,7 +783,11 @@
         <li><strong>The Save dialog starts in the wrong place.</strong> For new files it opens in the folder CNidavellir was launched from, not the folder in the explorer.</li>
         <li><strong>Only <code>.c</code>, <code>.cpp</code> and <code>.h</code> files open.</strong> Other extensions, including <code>.hpp</code>, <code>.cc</code> and <code>.txt</code>, can't be opened.</li>
         <li><strong>C-only highlighting.</strong> <code>.cpp</code> files are coloured with C rules, so C++ words like <code>class</code>, <code>namespace</code>, <code>template</code> and <code>nullptr</code> aren't highlighted. Neither are <code>true</code>, <code>false</code> or <code>NULL</code>.</li>
-        <li><strong>No reload when the file changes on disk.</strong> If another program edits the open file, the editor keeps its own copy, and the next Save, Build &amp; Run or Debug writes over those outside changes.</li>
+        <li><strong>Only Claude's changes are reloaded.</strong> When Claude edits the open file, the editor reloads it. If another program edits the open file, the editor keeps its own copy, and the next Save, Build &amp; Run or Debug writes over those outside changes.</li>
+        <li><strong>AI Chat needs Claude Code and a Claude account.</strong> Without Claude Code installed and signed in, AI Chat can't answer. Requests count toward your plan's usage limits.</li>
+        <li><strong>One chat at a time, with no history in CNidavellir.</strong> Starting a new chat, opening a different folder or closing CNidavellir ends the conversation.</li>
+        <li><strong>Sharing the open file saves it.</strong> While the open file is shared with AI Chat, sending a message saves its unsaved changes first.</li>
+        <li><strong>Switching accounts is shared.</strong> Switching accounts in AI Chat also changes the account Claude Code uses in VS Code and the terminal.</li>
         <li><strong>Limited file management.</strong> The explorer can't create, rename or move files or folders. Delete is permanent, and folders must be empty first.</li>
         <li><strong>No search or menus.</strong> There's no find or replace and no menu bar. Compiler errors in Build output can't be clicked to jump to the line.</li>
         <li><strong>No stop button for Build &amp; Run.</strong> A program started with Build &amp; Run can only be stopped from its own console window, for example by closing it. Debug sessions have their own <b>Stop</b> button.</li>
@@ -682,6 +799,11 @@
       <h2>Older versions</h2>
       <p>Older releases stay available. Each has its own guide describing what that version can do.</p>
       <ul class="versions">
+        <li>
+          <div class="version-head"><strong>2.0.0</strong><span>Built 27 Nov 2026</span></div>
+          <p>Added the GDB debugger with breakpoints, stepping, variables, call stack and watches, autocomplete, and line numbers. No AI Chat.</p>
+          <p class="version-links"><a href="versions/2.0.0.html">Read the 2.0.0 guide</a><a href="https://github.com/skgchaudhary/CNidavellir/blob/main/releases/CNidavellir-2.0.0-windows-x64.zip">Download the 2.0.0 ZIP</a></p>
+        </li>
         <li>
           <div class="version-head"><strong>1.0.0</strong><span>Built 26 Nov 2026</span></div>
           <p>Folder explorer, C syntax highlighting, undo and redo, auto-indent, and Build &amp; Run with the bundled GCC. No debugger, autocomplete or line numbers.</p>
@@ -695,7 +817,7 @@
 
 <footer>
   <div class="wrap">
-    CNidavellir 2.0.0 for Windows x64. This guide describes the behaviour of the 2.0.0 release build. The bundled toolchain is w64devkit 2.11.0. Its license notices are in <code>mingw64\COPYING.MinGW-w64-runtime.txt</code> and <code>mingw64\README.md</code>.
+    CNidavellir 3.0.0 for Windows x64. This guide describes the behaviour of the 3.0.0 release build. AI Chat runs Claude Code, which is installed separately. The bundled toolchain is w64devkit 2.11.0. Its license notices are in <code>mingw64\COPYING.MinGW-w64-runtime.txt</code> and <code>mingw64\README.md</code>.
   </div>
 </footer>
 
