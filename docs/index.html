@@ -214,9 +214,9 @@
 <div class="wrap">
 
   <figure>
-    <img src="images/3.0.0-ai-chat.png" width="1858" height="1129"
-         alt="CNidavellir 3.0.0 with linked_list.c open in the editor and the AI Chat panel on the right. The user asked Claude to add a free_list function. Rows show Claude read and edited linked_list.c, and Claude's reply explains the change. The editor already shows the new free_list function.">
-    <figcaption>CNidavellir 3.0.0 with the AI Chat panel. Claude added a <code>free_list</code> function, and the editor reloaded the file with the change.</figcaption>
+    <img src="images/3.0.0-editor-ai-chat.png" width="1915" height="1142"
+         alt="The CNidavellir 3.0.0 window with linked_list.c open from a folder named c. The editor shows the file's header comment listing the linked list operations. The AI Chat panel on the right shows the Chat with Claude Code welcome text, the Account and New chat buttons, the linked_list.c file name under the conversation, and the message box with the Ask before edits and Default model menus and a Send button.">
+    <figcaption>CNidavellir 3.0.0 with the new AI Chat panel open on the right.</figcaption>
   </figure>
 
   <section class="whats-new" aria-labelledby="new-heading">
@@ -262,15 +262,15 @@
             <tr><th scope="row">Java</th><td>Java 21 or newer is required. The app is built for Java 21 and won't run on older versions. The launcher needs <code>javaw.exe</code> on your <code>PATH</code>, or Windows set up to open <code>.jar</code> files with Java.</td></tr>
             <tr><th scope="row">GCC and GDB</th><td>Included. The ZIP contains a complete toolchain (w64devkit 2.11.0) in the <code>mingw64</code> folder, with <code>gcc.exe</code> for C, <code>g++.exe</code> for C++ and <code>gdb.exe</code> for the debugger. You don't need to install anything else.</td></tr>
             <tr><th scope="row">Claude Code</th><td>Needed only for AI Chat. Install the Claude Code extension for VS Code, or the Claude Code command-line tool, and sign in once with your Claude account. See <a href="#ai-chat">AI Chat with Claude</a>.</td></tr>
-            <tr><th scope="row">Launch</th><td>Double-click <code>CNidavellir.exe</code>, or run <code>.\CNidavellir.exe</code> from PowerShell in the extracted folder.</td></tr>
+            <tr><th scope="row">Launch</th><td>Double-click <code>CNidavellir.exe</code> in the extracted <code>CNidavellir</code> folder, or run <code>.\CNidavellir.exe</code> from PowerShell in that folder.</td></tr>
           </tbody>
         </table>
       </div>
 
       <ol class="steps">
         <li>Install Java 21 or newer if you don't have it.</li>
-        <li>Extract the <strong>entire</strong> ZIP into a folder of your choice. Keep <code>CNidavellir.exe</code>, <code>CNidavellir.jar</code> and the <code>mingw64</code> folder together, because Build &amp; Run and Debug look for the compiler and debugger in <code>mingw64</code> next to <code>CNidavellir.jar</code>.</li>
-        <li>Start CNidavellir from that folder:
+        <li>Extract the <strong>entire</strong> ZIP to a location of your choice. It contains one folder, <code>CNidavellir</code>, which holds <code>CNidavellir.exe</code>, <code>CNidavellir.jar</code>, <code>README.txt</code> and the <code>mingw64</code> folder. Keep them together, because Build &amp; Run and Debug look for the compiler and debugger in <code>mingw64</code> next to <code>CNidavellir.jar</code>.</li>
+        <li>Start CNidavellir from the <code>CNidavellir</code> folder:
 <pre><code>.\CNidavellir.exe</code></pre>
           You can also start the app directly with Java:
 <pre><code>java -jar CNidavellir.jar</code></pre>
